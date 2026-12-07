@@ -1,0 +1,30 @@
+---
+import { siteConfig } from '../config/siteConfig';
+
+interface Props {
+  text: string;
+  tag?: 'h1' | 'h2' | 'p' | 'div';
+  class?: string;
+  speed?: number;
+  order?: number;
+}
+
+const {
+  text,
+  tag = 'h1',
+  class: className = '',
+  speed = siteConfig.typingSpeed.heading,
+  order = 1,
+} = Astro.props;
+
+const Tag = tag;
+---
+
+<Tag
+  class={className}
+  data-typewriter
+  data-typewriter-speed={speed}
+  data-typewriter-order={order}
+>
+  {text}
+</Tag>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  id?: string;
+}
+
+const { href, label, id } = Astro.props;
+---
+
+<a href={href} id={id} class="cute-btn">
+  {label}
+</a>

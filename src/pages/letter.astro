@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TypewriterText from '../components/TypewriterText.astro';
+import CuteButton from '../components/CuteButton.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.letter;
+
+const stageStyle = [
+  `background-color: ${cfg.backgroundColor};`,
+  cfg.backgroundImage ? `background-image: url('${cfg.backgroundImage}');` : '',
+].join(' ');
+---
+
+<BaseLayout title="A Letter For You">
+  <main class="letter-stage" style={stageStyle}>
+    <article class="letter-card">
+      <TypewriterText
+        text={cfg.heading}
+        tag="h1"
+        class="letter-heading"
+        speed={siteConfig.typingSpeed.heading}
+        order={1}
+      />
+
+      <div class="letter-body">
+        {cfg.paragraphs.map((line, index) => (
+          <TypewriterText
+            text={line}
+            tag="p"
+            class="letter-line"
+            speed={siteConfig.typingSpeed.letter}
+            order={index + 2}
+          />
+        ))}
+      </div>
+
+      <div class="letter-footer">
+        <CuteButton href="/anniversary" label={cfg.buttonText} />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

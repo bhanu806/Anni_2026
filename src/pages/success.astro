@@ -1,0 +1,16 @@
+---
+import StoryPage from '../components/StoryPage.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.success;
+---
+
+<StoryPage
+  pageTitle="Yeahh u did it!"
+  heading={cfg.heading}
+  sticker={cfg.sticker}
+  stickerAlt={cfg.stickerAlt}
+  backgroundColor={cfg.backgroundColor}
+  backgroundImage={cfg.backgroundImage}
+  buttons={[{ label: cfg.buttonText, href: '/special' }]}
+/>

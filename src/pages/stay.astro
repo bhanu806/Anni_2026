@@ -1,0 +1,19 @@
+---
+import StoryPage from '../components/StoryPage.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.stay;
+---
+
+<StoryPage
+  pageTitle="Condition 3"
+  heading={cfg.heading}
+  sticker={cfg.sticker}
+  stickerAlt={cfg.stickerAlt}
+  backgroundColor={cfg.backgroundColor}
+  backgroundImage={cfg.backgroundImage}
+  buttons={[
+    { label: cfg.agreeButtonText, href: '/letter' },
+    { label: cfg.disagreeButtonText, href: '/disagree?from=/stay' },
+  ]}
+/>

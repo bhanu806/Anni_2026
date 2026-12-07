@@ -1,0 +1,17 @@
+---
+import StoryPage from '../components/StoryPage.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.whyNo;
+---
+
+<StoryPage
+  pageTitle="Say Yess!"
+  heading={cfg.heading}
+  sticker={cfg.sticker}
+  stickerAlt={cfg.stickerAlt}
+  backgroundColor={cfg.backgroundColor}
+  backgroundImage={cfg.backgroundImage}
+  archedHeading={true}
+  buttons={[{ label: cfg.buttonText, href: '/special' }]}
+/>

@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import { siteConfig } from '../config/siteConfig';
+
+interface Props {
+  title?: string;
+}
+
+const { title = siteConfig.siteTitle } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      /**
+       * Global gradual "writing" / typewriter effect.
+       * Runs automatically on every element with [data-typewriter] on every page.
+       * Uses character-level opacity reveal so text never causes layout jumps.
+       */
+      function initTypewriters() {
+        const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-typewriter]'));
+        if (nodes.length === 0) return;
+
+        // Sort by optional data-typewriter-order so multi-line pages write sequentially
+        nodes.sort((a, b) => {
+          const orderA = Number(a.dataset.typewriterOrder || 0);
+          const orderB = Number(b.dataset.typewriterOrder || 0);
+          return orderA - orderB;
+        });
+
+        let skipAll = false;
+
+        const prepared = nodes.map((el) => {
+          const rawText = el.textContent || '';
+          const speed = Number(el.dataset.typewriterSpeed || 55);
+          const chars = Array.from(rawText);
+
+          el.textContent = '';
+          const spans: HTMLSpanElement[] = [];
+
+          for (const ch of chars) {
+            const span = document.createElement('span');
+            span.className = 'tw-char';
+            span.textContent = ch;
+            el.appendChild(span);
+            spans.push(span);
+          }
+
+          const cursor = document.createElement('span');
+          cursor.className = 'tw-cursor';
+          cursor.setAttribute('aria-hidden', 'true');
+          cursor.style.display = 'none';
+          el.appendChild(cursor);
+
+          el.addEventListener('click', () => {
+            skipAll = true;
+          });
+
+          return { el, spans, cursor, speed };
+        });
+
+        const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+        (async () => {
+          for (const item of prepared) {
+            item.cursor.style.display = 'inline-block';
+
+            for (const span of item.spans) {
+              span.classList.add('is-visible');
+              if (!skipAll) {
+                const charDelay = span.textContent === ' ' ? item.speed * 0.45 : item.speed;
+                await sleep(charDelay);
+              }
+            }
+
+            item.cursor.classList.add('is-done');
+            setTimeout(() => {
+              item.cursor.style.display = 'none';
+            }, 350);
+
+            if (!skipAll) {
+              await sleep(140);
+            }
+          }
+        })();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initTypewriters);
+      } else {
+        initTypewriters();
+      }
+    </script>
+  </body>
+</html>

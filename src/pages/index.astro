@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TypewriterText from '../components/TypewriterText.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.passcode;
+const passcodeLength = siteConfig.passcode.length;
+const boxIndices = Array.from({ length: passcodeLength }, (_, i) => i);
+
+const leftStyle = [
+  `background-color: ${cfg.leftBackgroundColor};`,
+  cfg.leftBackgroundImage ? `background-image: url('${cfg.leftBackgroundImage}');` : '',
+].join(' ');
+---
+
+<BaseLayout title={siteConfig.siteTitle}>
+  <main class="passcode-page">
+    <!-- Left side: scattered stars + oval heart frame with sticker + passcode display -->
+    <section class="passcode-left" style={leftStyle}>
+      <span class="sparkle-star" aria-hidden="true">★</span>
+      <span class="sparkle-star" aria-hidden="true">★</span>
+      <span class="sparkle-star" aria-hidden="true">★</span>
+      <span class="sparkle-star" aria-hidden="true">★</span>
+      <span class="sparkle-star" aria-hidden="true">★</span>
+      <span class="sparkle-star" aria-hidden="true">★</span>
+      <span class="sparkle-star" aria-hidden="true">★</span>
+
+      <div class="oval-heart-frame">
+        <img src={cfg.sticker} alt={cfg.stickerAlt} />
+      </div>
+
+      <p class="passcode-clue">
+        Passcode: <span>0822</span>
+      </p>
+    </section>
+
+    <!-- Right side: pink keypad panel -->
+    <section class="passcode-right" style={`background-color: ${cfg.rightBackgroundColor};`}>
+      <TypewriterText text={cfg.heading} tag="h1" class="passcode-title" />
+
+      <div class="passcode-boxes" id="passcode-boxes" aria-label="Passcode input">
+        {boxIndices.map((idx) => (
+          <div class="passcode-box" data-box-index={idx} aria-hidden="true"></div>
+        ))}
+      </div>
+
+      <div class="keypad-grid" role="group" aria-label="Passcode keypad">
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((digit) => (
+          <button type="button" class="keypad-btn" data-key={digit}>
+            <span>{digit}</span>
+          </button>
+        ))}
+        <button type="button" class="keypad-btn keypad-btn--symbol" data-action="clear" title="Clear">
+          <span>*</span>
+        </button>
+        <button type="button" class="keypad-btn" data-key="0">
+          <span>0</span>
+        </button>
+        <button type="button" class="keypad-btn keypad-btn--symbol" data-action="backspace" title="Backspace">
+          <span>#</span>
+        </button>
+      </div>
+
+      <p class="keypad-hint">* to clear &nbsp;•&nbsp; # to delete</p>
+    </section>
+  </main>
+
+  <style>
+    .passcode-left {
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .passcode-clue {
+      font-family: var(--font-display);
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 600;
+      color: var(--heading-red);
+      background: rgba(255, 255, 255, 0.85);
+      border: 3px dashed #e49ab0;
+      border-radius: 999px;
+      padding: 0.5rem 1.4rem;
+      box-shadow: 0 6px 16px rgba(178, 42, 34, 0.08);
+      letter-spacing: 0.04em;
+      z-index: 1;
+    }
+
+    .passcode-clue span {
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+  </style>
+
+  <script define:vars={{ correctPasscode: siteConfig.passcode }}>
+    let entered = '';
+    const maxLen = correctPasscode.length;
+    const boxes = Array.from(document.querySelectorAll('.passcode-box'));
+
+    function renderBoxes() {
+      boxes.forEach((box, idx) => {
+        if (idx < entered.length) {
+          box.textContent = '♥';
+          box.classList.add('is-filled');
+        } else {
+          box.textContent = '';
+          box.classList.remove('is-filled');
+        }
+      });
+    }
+
+    function checkPasscode() {
+      if (entered === correctPasscode) {
+        window.location.href = '/success';
+      } else {
+        window.location.href = '/wrong-passcode';
+      }
+    }
+
+    function pushDigit(digit) {
+      if (entered.length >= maxLen) return;
+      entered += digit;
+      renderBoxes();
+
+      if (entered.length === maxLen) {
+        setTimeout(checkPasscode, 260);
+      }
+    }
+
+    document.querySelectorAll('.keypad-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-key');
+        const action = btn.getAttribute('data-action');
+
+        if (key !== null) {
+          pushDigit(key);
+        } else if (action === 'clear') {
+          entered = '';
+          renderBoxes();
+        } else if (action === 'backspace') {
+          entered = entered.slice(0, -1);
+          renderBoxes();
+        }
+      });
+    });
+
+    // Also allow typing directly from a physical keyboard
+    window.addEventListener('keydown', (e) => {
+      if (/^[0-9]$/.test(e.key)) {
+        pushDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        entered = entered.slice(0, -1);
+        renderBoxes();
+      } else if (e.key === 'Escape') {
+        entered = '';
+        renderBoxes();
+      }
+    });
+  </script>
+</BaseLayout>

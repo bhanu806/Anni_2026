@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TypewriterText from '../components/TypewriterText.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.anniversary;
+
+const stageStyle = [
+  `background-color: ${cfg.backgroundColor};`,
+  cfg.backgroundImage ? `background-image: url('${cfg.backgroundImage}');` : '',
+].join(' ');
+---
+
+<BaseLayout title="Happy Anniversary!">
+  <main class="story-stage" style={stageStyle}>
+    <div class="heart-watermark" aria-hidden="true">
+      <svg viewBox="0 0 512 460" xmlns="http://www.w3.org/2000/svg">
+        <path d="M256 444C256 444 36 306 36 154C36 74 98 18 172 18C216 18 244 42 256 68C268 42 296 18 340 18C414 18 476 74 476 154C476 306 256 444 256 444Z" />
+      </svg>
+    </div>
+
+    <div class="floating-hearts" aria-hidden="true">
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+    </div>
+
+    {cfg.leftCornerSticker && (
+      <img src={cfg.leftCornerSticker} alt="" class="corner-sticker corner-sticker--left" />
+    )}
+    {cfg.rightCornerSticker && (
+      <img src={cfg.rightCornerSticker} alt="" class="corner-sticker corner-sticker--right" />
+    )}
+
+    <section class="story-content">
+      <TypewriterText
+        text={cfg.topHeading}
+        tag="h1"
+        class="story-heading story-heading--wide story-heading--arched"
+        order={1}
+      />
+
+      <div class="sticker-frame">
+        <img src={cfg.sticker} alt={cfg.stickerAlt} class="sticker-img" />
+      </div>
+
+      <TypewriterText
+        text={cfg.bottomHeading}
+        tag="h2"
+        class="anniversary-bottom"
+        order={2}
+      />
+
+      <a href="/" class="replay-link">Replay from start ♥</a>
+    </section>
+  </main>
+</BaseLayout>

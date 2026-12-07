@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TypewriterText from './TypewriterText.astro';
+import CuteButton from './CuteButton.astro';
+
+interface ButtonItem {
+  label: string;
+  href: string;
+  id?: string;
+}
+
+interface Props {
+  pageTitle?: string;
+  heading: string;
+  sticker: string;
+  stickerAlt: string;
+  backgroundColor: string;
+  backgroundImage?: string;
+  buttons: ButtonItem[];
+  wideHeading?: boolean;
+  archedHeading?: boolean;
+}
+
+const {
+  pageTitle,
+  heading,
+  sticker,
+  stickerAlt,
+  backgroundColor,
+  backgroundImage = '',
+  buttons,
+  wideHeading = false,
+  archedHeading = false,
+} = Astro.props;
+
+const stageStyle = [
+  `background-color: ${backgroundColor};`,
+  backgroundImage ? `background-image: url('${backgroundImage}');` : '',
+].join(' ');
+---
+
+<BaseLayout title={pageTitle}>
+  <main class="story-stage" style={stageStyle}>
+    <div class="heart-watermark" aria-hidden="true">
+      <svg viewBox="0 0 512 460" xmlns="http://www.w3.org/2000/svg">
+        <path d="M256 444C256 444 36 306 36 154C36 74 98 18 172 18C216 18 244 42 256 68C268 42 296 18 340 18C414 18 476 74 476 154C476 306 256 444 256 444Z" />
+      </svg>
+    </div>
+
+    <div class="floating-hearts" aria-hidden="true">
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+      <span class="mini-heart">♥</span>
+    </div>
+
+    <section class="story-content">
+      <TypewriterText
+        text={heading}
+        tag="h1"
+        class={`story-heading ${wideHeading ? 'story-heading--wide' : ''} ${archedHeading ? 'story-heading--arched' : ''}`}
+      />
+
+      {sticker && (
+        <div class="sticker-frame">
+          <img src={sticker} alt={stickerAlt} class="sticker-img" />
+        </div>
+      )}
+
+      <div class="button-row">
+        {buttons.map((btn) => (
+          <CuteButton href={btn.href} label={btn.label} id={btn.id} />
+        ))}
+      </div>
+    </section>
+
+    <slot />
+  </main>
+</BaseLayout>

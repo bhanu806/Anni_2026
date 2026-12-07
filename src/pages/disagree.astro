@@ -1,0 +1,28 @@
+---
+import StoryPage from '../components/StoryPage.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.disagree;
+---
+
+<StoryPage
+  pageTitle="Why Did U Disagree?"
+  heading={cfg.heading}
+  sticker={cfg.sticker}
+  stickerAlt={cfg.stickerAlt}
+  backgroundColor={cfg.backgroundColor}
+  backgroundImage={cfg.backgroundImage}
+  archedHeading={true}
+  buttons={[{ label: cfg.buttonText, href: '/kiss', id: 'go-back-btn' }]}
+>
+  <script>
+    const allowedBackPaths = ['/kiss', '/hug', '/stay'];
+    const params = new URLSearchParams(window.location.search);
+    const fromPath = params.get('from');
+    const backBtn = document.getElementById('go-back-btn');
+
+    if (backBtn && fromPath && allowedBackPaths.includes(fromPath)) {
+      backBtn.setAttribute('href', fromPath);
+    }
+  </script>
+</StoryPage>

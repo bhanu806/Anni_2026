@@ -1,0 +1,20 @@
+---
+import StoryPage from '../components/StoryPage.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.kiss;
+---
+
+<StoryPage
+  pageTitle="Condition 1"
+  heading={cfg.heading}
+  sticker={cfg.sticker}
+  stickerAlt={cfg.stickerAlt}
+  backgroundColor={cfg.backgroundColor}
+  backgroundImage={cfg.backgroundImage}
+  wideHeading={true}
+  buttons={[
+    { label: cfg.agreeButtonText, href: '/hug' },
+    { label: cfg.disagreeButtonText, href: '/disagree?from=/kiss' },
+  ]}
+/>

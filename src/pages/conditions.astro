@@ -1,0 +1,17 @@
+---
+import StoryPage from '../components/StoryPage.astro';
+import { siteConfig } from '../config/siteConfig';
+
+const cfg = siteConfig.pages.conditions;
+---
+
+<StoryPage
+  pageTitle="Some Conditions"
+  heading={cfg.heading}
+  sticker={cfg.sticker}
+  stickerAlt={cfg.stickerAlt}
+  backgroundColor={cfg.backgroundColor}
+  backgroundImage={cfg.backgroundImage}
+  wideHeading={true}
+  buttons={[{ label: cfg.buttonText, href: '/kiss' }]}
+/>
