@@ -153,7 +153,7 @@ export const siteConfig = {
     },
     anniversary: {
       topHeading: 'Happy 5th anniversary kannyaaaa',
-      bottomHeading: 'I love you vey very much. Muahhhhhhhhhhhhhhhhh 😘😘😘😘😘😘😘😘😘😘😘😘',
+      bottomHeading: 'I love you very very much. Muahhhhhhhhhhhhhhhhh 😘😘😘😘😘😘😘😘😘😘😘😘',
       sticker: '/images/stickers/anniversary.gif',
       stickerAlt: 'Happy anniversary couple sticker',
       /** Optional cute corner stickers (leave empty string "" to hide) */
